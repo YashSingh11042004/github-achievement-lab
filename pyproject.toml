@@ -1,0 +1,11 @@
+[project]
+name = "repopulse"
+version = "0.1.0"
+description = "Score the health of a GitHub user's repositories"
+requires-python = ">=3.10"
+
+[project.scripts]
+repopulse = "repopulse.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
