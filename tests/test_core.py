@@ -34,3 +34,8 @@ def test_parse_repo_handles_nulls():
 def test_report_sorted_best_first():
     out = render_report([make(days=400, name="old"), make(name="new")], NOW).splitlines()
     assert out[1].startswith("new") and out[2].startswith("old")
+
+
+def test_report_min_score_filters():
+    out = render_report([make(days=400, name="old"), make(name="new")], NOW, min_score=60)
+    assert "new" in out and "old" not in out

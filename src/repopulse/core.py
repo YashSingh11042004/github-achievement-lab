@@ -47,9 +47,10 @@ def parse_repo(data: dict) -> Repo:
     )
 
 
-def render_report(repos: list[Repo], now: datetime | None = None) -> str:
+def render_report(repos: list[Repo], now: datetime | None = None, min_score: int = 0) -> str:
     """Render a plain-text table sorted by score, best first."""
-    rows = sorted(((health_score(r, now), r) for r in repos), key=lambda x: (-x[0], x[1].name))
+    scored = ((health_score(r, now), r) for r in repos)
+    rows = sorted((x for x in scored if x[0] >= min_score), key=lambda x: (-x[0], x[1].name))
     lines = [f"{'REPO':<32}{'SCORE':>6}{'STARS':>7}"]
     lines += [f"{r.name:<32}{s:>6}{r.stars:>7}" for s, r in rows]
     return "\n".join(lines)

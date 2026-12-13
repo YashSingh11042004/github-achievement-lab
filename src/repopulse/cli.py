@@ -18,8 +18,10 @@ def fetch_repos(user: str) -> list[dict]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="repopulse", description=__doc__)
     parser.add_argument("user", help="GitHub username")
+    parser.add_argument("--min-score", type=int, default=0, help="hide repos scoring below this")
     args = parser.parse_args(argv)
-    print(render_report([parse_repo(d) for d in fetch_repos(args.user)]))
+    repos = [parse_repo(d) for d in fetch_repos(args.user)]
+    print(render_report(repos, min_score=args.min_score))
     return 0
 
 
