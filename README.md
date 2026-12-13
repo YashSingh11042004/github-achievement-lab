@@ -9,3 +9,14 @@ PYTHONPATH=src pytest -q
 ```
 
 Score = freshness (50) + license (25) + description (25).
+
+## Scoring details
+
+| Repo age since last push | Freshness points |
+|---|---|
+| <= 30 days | 50 |
+| <= 180 days | 30 |
+| <= 365 days | 15 |
+| older | 0 |
+
+Use `--min-score N` to hide repos scoring below `N`.
